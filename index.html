@@ -1,19 +1,298 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Site</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My eyes Photographie</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>Bienvenue sur mon site</h1>
-        <p>Ceci est mon premier site hébergé gratuitement.</p>
+  <!-- HEADER -->
 
-        <a href="#">Mon bouton</a>
+  <header class="navbar">
+
+    <div class="logo">
+      Me Eyes Photographie
     </div>
+
+    <nav class="nav-links">
+      <a href="#">Accueil</a>
+      <a href="#">Galeries</a>
+      <a href="#">Tarifs</a>
+      <a href="#">À propos</a>
+      <a href="#">Contact</a>
+
+      <a href="#" class="cta-button">
+        Réserver
+      </a>
+    </nav>
+
+    <div class="burger" id="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </header>
+
+  <!-- MENU MOBILE -->
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">Accueil</a>
+    <a href="#">Galeries</a>
+    <a href="#">Tarifs</a>
+    <a href="#">À propos</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-subtitle">
+        My Eyes Photographie
+      </div>
+
+      <h1>
+        Capturer l’émotion.<br>
+        Sublimer l’instant.
+      </h1>
+
+      <p>
+        Sport, mariage, événementiel et photographie culinaire.
+        Une approche minimaliste et cinématographique inspirée de l’univers éditorial moderne.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="primary-btn">
+          Découvrir les galeries
+        </a>
+
+        <a href="#" class="secondary-btn">
+          Réserver une séance
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRESENTATION -->
+
+  <section class="presentation reveal">
+
+    <div class="presentation-grid">
+
+      <div>
+        <span class="section-tag">Mon approche</span>
+
+        <h2>
+          Créer des images fortes, naturelles et intemporelles.
+        </h2>
+      </div>
+
+      <div>
+        <p>
+          Basé en France, je capture des moments authentiques à travers une approche cinématographique et minimaliste.
+          Chaque image est pensée pour transmettre une émotion réelle.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- UNIVERS -->
+
+  <section class="univers reveal">
+
+    <span class="section-tag">Galeries</span>
+
+    <h2 class="section-title">
+      Univers photographiques
+    </h2>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1200&auto=format&fit=crop" alt="Sport">
+
+        <div class="gallery-overlay">
+          <h3>Sport</h3>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop" alt="Mariage">
+
+        <div class="gallery-overlay">
+          <h3>Mariage</h3>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop" alt="Culinaire">
+
+        <div class="gallery-overlay">
+          <h3>Culinaire</h3>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BEST SHOTS -->
+
+  <section class="best-shots reveal">
+
+    <span class="section-tag">Sélection</span>
+
+    <h2 class="section-title">
+      Best Shots
+    </h2>
+
+    <div class="shots-grid">
+
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Photo 1">
+
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop" alt="Photo 2">
+
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop" alt="Photo 3">
+
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Photo 4">
+
+    </div>
+
+  </section>
+
+  <!-- TEMOIGNAGES -->
+
+  <section class="testimonials reveal">
+
+    <span class="section-tag">Témoignages</span>
+
+    <h2 class="section-title">
+      Ce qu’ils en pensent
+    </h2>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <p>
+          “Une approche incroyable et des photos qui retranscrivent parfaitement l’émotion du moment.”
+        </p>
+
+        <span>
+          Camille & Julien
+        </span>
+      </div>
+
+      <div class="testimonial-card">
+        <p>
+          “Professionnel, discret et extrêmement talentueux. Le rendu est magnifique.”
+        </p>
+
+        <span>
+          Thomas R.
+        </span>
+      </div>
+
+      <div class="testimonial-card">
+        <p>
+          “Des clichés puissants et naturels. Exactement ce que nous recherchions.”
+        </p>
+
+        <span>
+          Studio Horizon
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta reveal">
+
+    <div class="cta-container">
+
+      <span class="section-tag">
+        Réservation
+      </span>
+
+      <h2>
+        Parlons de votre projet.
+      </h2>
+
+      <p>
+        Mariage, événement, sport ou collaboration créative.
+      </p>
+
+      <a href="#" class="primary-btn">
+        Réserver une séance
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div>
+      <h3>LUCAS PHOTO</h3>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Contact</a>
+      <a href="#">Mentions légales</a>
+    </div>
+
+  </footer>
+
+  <script>
+
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    window.addEventListener('scroll', () => {
+      reveals.forEach(reveal => {
+
+        const windowHeight = window.innerHeight;
+        const revealTop = reveal.getBoundingClientRect().top;
+
+        if(revealTop < windowHeight - 100) {
+          reveal.classList.add('active');
+        }
+
+      });
+    });
+
+  </script>
 
 </body>
 </html>
