@@ -13,15 +13,14 @@
 ========================= */
 
 :root {
-  --black: #1D1D1F;
-  --white: #FFFFFF;
-  --light-gray: #F4F4F6;
-  --dark-gray: #6E6E73;
+  --black: #1d1d1f;
+  --white: #ffffff;
+  --light-gray: #f4f4f6;
+  --dark-gray: #6e6e73;
 
   --border: rgba(0, 0, 0, 0.06);
 
-  --shadow:
-    0 4px 30px rgba(0,0,0,0.03);
+  --shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
 
   --radius: 28px;
 }
@@ -35,7 +34,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   background: var(--white);
   color: var(--black);
   overflow-x: hidden;
@@ -94,42 +93,41 @@ section {
   padding: 1.3rem 4rem;
 
   display: flex;
-  justify-content: space-between;
   align-items: center;
 
   z-index: 999;
 
-  transition: 0.3s ease;
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    border 0.3s ease;
 }
 
-.navbar.scrolled {
-  background: rgba(255,255,255,0.75);
-
-  backdrop-filter: blur(20px);
-
-  border-bottom: 1px solid var(--border);
-
-  box-shadow: var(--shadow);
-
-
-}
+/* HEADER TRANSPARENT */
 
 .logo {
+  color: var(--white);
+
   font-size: 0.95rem;
 
   font-weight: 700;
 
   letter-spacing: 0.15rem;
+
+  transition: 0.3s ease;
 }
 
 .nav-links {
+  margin-left: auto;
+
   display: flex;
   align-items: center;
+
   gap: 2.5rem;
 }
 
 .nav-links a {
-  color: var(--white);
+  color: rgba(255, 255, 255, 0.9);
 
   font-size: 0.95rem;
 
@@ -139,8 +137,7 @@ section {
 }
 
 .nav-links a::after {
-  content: '';
-
+  content: "";
 
   position: absolute;
 
@@ -150,20 +147,82 @@ section {
   width: 0%;
   height: 1px;
 
-  background: var(--black);
+  background: currentColor;
 
   transition: 0.3s ease;
-
-  
 }
-
-.nav-links a:hover {
-  color: var(--black);
-}
-
 
 .nav-links a:hover::after {
   width: 100%;
+}
+
+/* BOUTON HEADER */
+
+.cta-button {
+  padding: 0.9rem 1.4rem;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: var(--white);
+
+  transition: 0.3s ease;
+}
+
+.cta-button:hover {
+  background: var(--white);
+
+  color: var(--black);
+  backdrop-filter: blur(10px);
+}
+
+/* HEADER AU SCROLL */
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.78);
+
+  backdrop-filter: blur(20px);
+
+  border-bottom: 1px solid var(--border);
+
+  box-shadow: var(--shadow);
+}
+
+/* LOGO AU SCROLL */
+
+.navbar.scrolled .logo {
+  color: var(--black);
+}
+
+/* LIENS AU SCROLL */
+
+.navbar.scrolled .nav-links a {
+  color: var(--dark-gray);
+}
+
+.navbar.scrolled .nav-links a:hover {
+  color: var(--black);
+}
+
+/* CTA AU SCROLL */
+
+.navbar.scrolled .cta-button {
+  background: var(--light-gray);
+
+  border: 1px solid var(--border);
+
+  color: var(--black);
+}
+
+.navbar.scrolled .cta-button:hover {
+  background: var(--light-gray);
+
+  color: var(--white);
 }
 
 /* =========================
@@ -189,26 +248,148 @@ section {
 }
 
 /* =========================
-   BURGER
+   NAVBAR
 ========================= */
 
-.burger {
-  display: none;
+.navbar {
+  position: fixed;
 
-  flex-direction: column;
+  top: 0;
+  left: 0;
 
-  gap: 5px;
+  width: 100%;
 
-  cursor: pointer;
+  padding: 1.3rem 4rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 999;
+
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    border 0.3s ease,
+    padding 0.3s ease;
 }
 
-.burger span {
-  width: 24px;
-  height: 2px;
+/* HEADER TRANSPARENT */
 
-  background: var(--black);
+.logo {
+  color: var(--white);
+
+  font-size: 0.95rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15rem;
+
+  transition: 0.3s ease;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.9);
+
+  font-size: 0.95rem;
+
+  transition: 0.3s ease;
+
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 0%;
+  height: 1px;
+
+  background: currentColor;
+
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* BOUTON HEADER */
+
+.cta-button {
+  padding: 0.9rem 1.4rem;
 
   border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: var(--white);
+
+  transition: 0.3s ease;
+}
+
+.cta-button:hover {
+  background: var(--white);
+
+  color: var(--black);
+}
+
+/* HEADER AU SCROLL */
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.78);
+
+  backdrop-filter: blur(20px);
+
+  border-bottom: 1px solid var(--border);
+
+  box-shadow: var(--shadow);
+}
+
+/* LOGO AU SCROLL */
+
+.navbar.scrolled .logo {
+  color: var(--black);
+}
+
+/* LIENS AU SCROLL */
+
+.navbar.scrolled .nav-links a {
+  color: var(--dark-gray);
+}
+
+.navbar.scrolled .nav-links a:hover {
+  color: var(--black);
+}
+
+/* CTA AU SCROLL */
+
+.navbar.scrolled .cta-button {
+  background: var(--light-gray);
+
+  border: 1px solid var(--border);
+
+  color: var(--black);
+}
+
+.navbar.scrolled .cta-button:hover {
+  background: var(--black);
+
+  color: var(--white);
 }
 
 /* =========================
@@ -224,7 +405,7 @@ section {
   width: 100%;
   height: 100vh;
 
-  background: rgba(255,255,255,0.92);
+  background: rgba(255, 255, 255, 0.92);
 
   backdrop-filter: blur(20px);
 
@@ -252,12 +433,21 @@ section {
   font-weight: 500;
 }
 
+
+
+
+
+
+
+
+
+
 /* =========================
    HERO
 ========================= */
 
 .hero {
-  height: 100vh;
+  height: 90vh;
 
   position: relative;
 
@@ -269,20 +459,17 @@ section {
 }
 
 .hero::before {
-  content: '';
+  content: "";
 
   position: absolute;
   inset: 0;
 
   background:
-  /*
-  linear-gradient(
-    to bottom,
-    rgba(255,255,255,0.15),
-    rgba(255,255,255,0.45)
-  ),*/
+    linear-gradient(to bottom, rgba(29, 29, 31, 0.25), rgba(29, 29, 31, 0.82)),
+    url("images/foret.jpg");
 
-  url('image_accueil/MEP_4485.jpg');
+  background-size: cover;
+  background-position: center 30%;
 
   background-size: cover;
   background-position: center;
@@ -313,7 +500,7 @@ section {
 }
 
 .hero-subtitle {
-  color: rgba(255,255,255,0.95);
+  color: rgba(255, 255, 255, 0.95);
 
   text-transform: uppercase;
 
@@ -339,7 +526,7 @@ section {
 }
 
 .hero p {
-  color: rgba(255,255,255,0.92);
+  color: rgba(255, 255, 255, 0.92);
 
   max-width: 650px;
 
@@ -385,18 +572,23 @@ section {
 }
 
 .secondary-btn {
-  background: rgba(255,255,255,0.18);
+  background: rgba(255, 255, 255, 0.18);
 
   backdrop-filter: blur(10px);
 
-  border: 1px solid rgba(255,255,255,0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 
   color: var(--white);
 }
 
 .secondary-btn:hover {
-  background: rgba(255,255,255,0.28);
+  background: rgba(255, 255, 255, 0.28);
 }
+
+
+
+
+
 
 /* =========================
    PRESENTATION
@@ -405,7 +597,7 @@ section {
 .presentation-grid {
   display: grid;
 
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
 
   gap: 5rem;
 
@@ -428,6 +620,14 @@ section {
   font-size: 1.05rem;
 }
 
+
+
+
+
+
+
+
+
 /* =========================
    GALLERY
 ========================= */
@@ -435,7 +635,7 @@ section {
 .gallery-grid {
   display: grid;
 
-  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 
   gap: 1.5rem;
 }
@@ -447,7 +647,7 @@ section {
 
   border-radius: var(--radius);
 
-  min-height: 550px;
+  height: 540px;
 
   box-shadow: var(--shadow);
 
@@ -474,12 +674,7 @@ section {
 
   padding: 2rem;
 
-  background:
-  linear-gradient(
-    to top,
-    rgba(0,0,0,0.55),
-    rgba(0,0,0,0.05)
-  );
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05));
 }
 
 .gallery-overlay h3 {
@@ -490,6 +685,10 @@ section {
   font-weight: 500;
 }
 
+
+
+
+
 /* =========================
    BEST SHOTS
 ========================= */
@@ -497,7 +696,7 @@ section {
 .shots-grid {
   display: grid;
 
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
 
   gap: 1.5rem;
 }
@@ -523,7 +722,7 @@ section {
 .testimonials-grid {
   display: grid;
 
-  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 
   gap: 1.5rem;
 }
@@ -642,8 +841,7 @@ section {
    RESPONSIVE
 ========================= */
 
-@media(max-width: 950px) {
-
+@media (max-width: 950px) {
   .navbar {
     padding: 1.2rem 1.5rem;
   }
@@ -677,5 +875,894 @@ section {
   .hero h1 {
     letter-spacing: -0.15rem;
   }
+}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   GALERIE — à coller à la fin de style.css
+========================= */
+
+/* LIEN ACTIF DANS LA NAV */
+
+.nav-active {
+  font-weight: 600;
+}
+
+.navbar:not(.scrolled) .nav-active {
+  color: var(--white) !important;
+}
+
+.navbar.scrolled .nav-active {
+  color: var(--black) !important;
+}
+
+/* =========================
+   HERO GALERIE
+========================= */
+
+.galerie-hero {
+  height: 55vh;
+  min-height: 340px;
+
+  display: flex;
+  align-items: flex-end;
+
+  padding: 5rem 8%;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.galerie-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(to bottom, rgba(29, 29, 31, 0.25), rgba(29, 29, 31, 0.82)),
+    url("images/foret.jpg");
+
+  background-size: cover;
+  background-position: center 30%;
+}
+
+.galerie-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.galerie-hero .section-tag {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.galerie-hero h1 {
+  color: var(--white);
+
+  font-size: clamp(3.5rem, 8vw, 7rem);
+
+  line-height: 0.92;
+
+  letter-spacing: -0.35rem;
+
+  font-weight: 700;
+
+  margin-bottom: 1.2rem;
+}
+
+.galerie-hero p {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 1.05rem;
+
+  line-height: 1.7;
+
+  max-width: 480px;
+}
+
+/* =========================
+   SECTION GALERIE
+========================= */
+
+.galerie-section {
+  padding: 5rem 8% 7rem;
+}
+
+/* =========================
+   GRILLE CATÉGORIES
+========================= */
+
+.galerie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 380px 380px 380px;
+  grid-template-areas:
+    "sport    sport    evenement"
+    "animaux  art      evenement"
+    "animaux  portrait nature   ";
+  gap: 1.2rem;
+}
+
+/* CARD */
+
+.galerie-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: var(--black);
+}
+
+.galerie-card a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* PLACEMENT EXPLICITE */
+
+.galerie-card:nth-child(1) {
+  grid-area: sport;
+}
+.galerie-card:nth-child(2) {
+  grid-area: evenement;
+}
+.galerie-card:nth-child(3) {
+  grid-area: animaux;
+}
+.galerie-card:nth-child(4) {
+  grid-area: art;
+}
+.galerie-card:nth-child(5) {
+  grid-area: portrait;
+}
+.galerie-card:nth-child(6) {
+  grid-area: nature;
+}
+
+/* IMAGE */
+
+.galerie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition:
+    transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.5s ease;
+}
+
+.galerie-card:hover img {
+  transform: scale(1.06);
+  opacity: 0.65;
+}
+
+/* OVERLAY */
+
+.galerie-card-info {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 2.2rem;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.15) 55%,
+    transparent 100%
+  );
+}
+
+/* NUMÉRO */
+
+.galerie-card-tag {
+  display: block;
+
+  margin-bottom: 0.6rem;
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 0.72rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.2rem;
+}
+
+.galerie-card-info h3 {
+  color: var(--white);
+
+  font-size: 1.9rem;
+
+  font-weight: 600;
+
+  letter-spacing: -0.05rem;
+
+  margin-bottom: 0.45rem;
+}
+
+.galerie-card-info p {
+  color: rgba(255, 255, 255, 0.6);
+
+  font-size: 0.88rem;
+
+  line-height: 1.5;
+
+  max-width: 300px;
+
+  opacity: 0;
+
+  transform: translateY(8px);
+
+  transition: all 0.4s ease;
+}
+
+.galerie-card:hover .galerie-card-info p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FLÈCHE */
+
+.galerie-card-arrow {
+  position: absolute;
+
+  top: 1.8rem;
+  right: 2rem;
+
+  color: var(--white);
+
+  font-size: 1.3rem;
+
+  opacity: 0;
+
+  transform: translate(-6px, 6px);
+
+  transition: all 0.35s ease;
+}
+
+.galerie-card:hover .galerie-card-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* =========================
+   RESPONSIVE GALERIE
+========================= */
+
+@media (max-width: 950px) {
+  .galerie-hero {
+    height: auto;
+    min-height: 260px;
+    padding: 7rem 1.5rem 3rem;
+    align-items: flex-end;
+  }
+
+  .galerie-hero h1 {
+    letter-spacing: -0.15rem;
+  }
+
+  .galerie-section {
+    padding: 3.5rem 1.5rem 5rem;
+  }
+
+  .galerie-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, 260px);
+    grid-template-areas:
+      "sport"
+      "evenement"
+      "animaux"
+      "art"
+      "portrait"
+      "nature";
+  }
+
+  /* Sur mobile, on affiche description et flèche en permanence */
+  .galerie-card-info p {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .galerie-card-arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@media (min-width: 951px) and (max-width: 1200px) {
+  .galerie-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 320px 320px 320px;
+    grid-template-areas:
+      "sport    sport"
+      "evenement animaux"
+      "art      portrait"
+      "nature   nature";
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   TARIFS — à coller à la fin de style.css
+========================= */
+
+/* =========================
+   HERO TARIFS
+========================= */
+
+.tarifs-hero {
+  height: 55vh;
+  min-height: 340px;
+
+  display: flex;
+  align-items: flex-end;
+
+  padding: 5rem 8%;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.tarifs-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(to bottom, rgba(29, 29, 31, 0.25), rgba(29, 29, 31, 0.82)),
+    url("/image_accueil/MEP_4485.jpg");
+
+  background-size: cover;
+  background-position: center 30%;
+}
+
+.tarifs-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.tarifs-hero .section-tag {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tarifs-hero h1 {
+  color: var(--white);
+
+  font-size: clamp(3.5rem, 8vw, 7rem);
+
+  line-height: 0.92;
+
+  letter-spacing: -0.35rem;
+
+  font-weight: 700;
+
+  margin-bottom: 1.2rem;
+}
+
+.tarifs-hero p {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 1.05rem;
+
+  line-height: 1.7;
+
+  max-width: 480px;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.tarifs-intro {
+  padding: 6rem 8% 4rem;
+}
+
+.tarifs-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5rem;
+  align-items: center;
+}
+
+.tarifs-intro h2 {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.15rem;
+}
+
+.tarifs-intro p {
+  color: var(--dark-gray);
+  line-height: 1.9;
+  font-size: 1.05rem;
+}
+
+/* =========================
+   NAV CATÉGORIES (sticky)
+========================= */
+
+.tarifs-nav-section {
+  position: sticky;
+  top: 90px;
+  z-index: 90;
+
+  padding: 0 8%;
+
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.tarifs-cat-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tarifs-cat-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tarifs-cat-btn {
+  padding: 1.1rem 1.4rem;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  color: var(--dark-gray);
+
+  white-space: nowrap;
+
+  border-bottom: 2px solid transparent;
+
+  transition: all 0.25s ease;
+}
+
+.tarifs-cat-btn:hover {
+  color: var(--black);
+}
+
+.tarifs-cat-btn.active {
+  color: var(--black);
+  border-bottom-color: var(--black);
+}
+
+/* =========================
+   SECTION PAR CATÉGORIE
+========================= */
+
+.tarifs-section {
+  padding: 0 8% 5rem;
+
+  border-bottom: 1px solid var(--border);
+
+  /* Compense navbar (64px) + barre sticky (~50px) + marge */
+  scroll-margin-top: 134px;
+}
+
+.tarifs-section:last-of-type {
+  border-bottom: none;
+}
+
+.tarifs-section .section-title {
+  margin-bottom: 2.5rem;
+}
+
+/* =========================
+   PHOTO HEADER DE CATÉGORIE
+========================= */
+
+.tarifs-cat-photo {
+  position: relative;
+  height: 260px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 3.5rem;
+  margin-top: 5rem;
+}
+
+.tarifs-cat-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+  filter: brightness(0.75);
+}
+
+.tarifs-cat-photo:hover img {
+  transform: scale(1.03);
+}
+
+.tarifs-cat-photo-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 2.2rem;
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 60%);
+}
+
+.tarifs-cat-photo-overlay .section-tag {
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 0.4rem;
+}
+
+.tarifs-cat-photo-overlay h2 {
+  color: var(--white);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.15rem;
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+/* =========================
+   GRILLE CARDS
+========================= */
+
+.tarifs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+/* =========================
+   TARIF CARD
+========================= */
+
+.tarif-card {
+  position: relative;
+
+  padding: 2.4rem;
+
+  border-radius: var(--radius);
+
+  background: var(--light-gray);
+
+  border: 1px solid var(--border);
+
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tarif-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+}
+
+/* CARD SIGNATURE (noire) */
+
+.tarif-card.featured {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+/* BADGE */
+
+.tarif-badge {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+
+  padding: 0.3rem 0.9rem;
+
+  background: var(--white);
+  color: var(--black);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+
+  border-radius: 999px;
+}
+
+/* NIVEAU */
+
+.tarif-level {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18rem;
+  color: var(--dark-gray);
+}
+
+.tarif-card.featured .tarif-level {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* PRIX */
+
+.tarif-price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tarif-from {
+  font-size: 0.75rem;
+  color: var(--dark-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.12rem;
+  font-weight: 500;
+}
+
+.tarif-card.featured .tarif-from {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.tarif-amount {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.1rem;
+  line-height: 1;
+  color: var(--black);
+}
+
+.tarif-card.featured .tarif-amount {
+  color: var(--white);
+}
+
+/* LISTE */
+
+.tarif-includes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.tarif-includes li {
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+  padding-left: 1.2rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.tarif-includes li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  opacity: 0.4;
+}
+
+.tarif-card.featured .tarif-includes li {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.tarif-card.featured .tarif-includes li::before {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* BOUTON */
+
+.tarif-cta {
+  display: block;
+  text-align: center;
+
+  padding: 0.85rem 1.2rem;
+
+  border-radius: 999px;
+
+  font-size: 0.88rem;
+  font-weight: 500;
+
+  background: var(--white);
+  color: var(--black);
+
+  border: 1px solid var(--border);
+
+  transition: all 0.25s ease;
+}
+
+.tarif-cta:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.tarif-card.featured .tarif-cta {
+  background: var(--white);
+  color: var(--black);
+  border-color: transparent;
+}
+
+.tarif-card.featured .tarif-cta:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================
+   BLOC SUR MESURE
+========================= */
+
+.tarifs-custom {
+  padding: 5rem 8% 7rem;
+}
+
+.tarifs-custom-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+
+  padding: 4rem;
+
+  background: var(--light-gray);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+}
+
+.tarifs-custom-text h2 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.1rem;
+  margin-bottom: 1rem;
+}
+
+.tarifs-custom-text p {
+  color: var(--dark-gray);
+  line-height: 1.85;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tarifs-custom-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarif-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+
+  padding: 1.1rem 0;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.tarif-detail-item:last-child {
+  border-bottom: none;
+}
+
+.tarif-detail-label {
+  font-size: 0.8rem;
+  color: var(--dark-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tarif-detail-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--black);
+  text-align: right;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 950px) {
+  .tarifs-hero {
+    height: auto;
+    min-height: 260px;
+    padding: 7rem 1.5rem 3rem;
+  }
+
+  .tarifs-hero h1 {
+    letter-spacing: -0.15rem;
+  }
+
+  .tarifs-intro {
+    padding: 4rem 1.5rem 2rem;
+  }
+
+  .tarifs-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .tarifs-nav-section {
+    padding: 0 1.5rem;
+    top: 56px;
+  }
+
+  .tarifs-section {
+    padding: 0 1.5rem 3rem;
+    scroll-margin-top: 110px;
+  }
+
+  .tarifs-cat-photo {
+    height: 180px;
+    margin-top: 3rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .tarifs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tarifs-custom {
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .tarifs-custom-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 1.8rem;
+    border-radius: var(--radius);
+  }
+}
+
+@media (min-width: 951px) and (max-width: 1200px) {
+  .tarifs-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
 }

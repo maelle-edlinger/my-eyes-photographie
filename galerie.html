@@ -1,0 +1,203 @@
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeries — My Eyes Photographie</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+
+
+
+
+  <body>
+    <!-- HEADER -->
+    <header class="navbar">
+      <div class="logo">My Eyes Photographie</div>
+
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="galerie.html" class="nav-active">Galeries</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+        <a href="#" class="cta-button">Réserver</a>
+      </nav>
+
+      <div class="burger" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galeries</a>
+      <a href="#">Tarifs</a>
+      <a href="#">À propos</a>
+      <a href="#">Contact</a>
+    </div>
+
+
+
+
+
+
+
+    <!-- HERO GALERIE -->
+    <section class="galerie-hero">
+      <div class="galerie-hero-content">
+        <span class="section-tag">Portfolio</span>
+        <h1>Galeries</h1>
+        <p>
+          Explorez les univers photographiques — chaque série raconte une
+          histoire unique.
+        </p>
+      </div>
+    </section>
+
+
+
+
+
+
+    <!-- GRILLE DES CATÉGORIES -->
+    <section class="galerie-section reveal">
+      <div class="galerie-grid">
+
+
+        <!-- SPORT — large (2 colonnes) -->
+        <div class="galerie-card">
+          <a href="galerie-sport.html">
+            <img src="images/nolanhand.jpg" alt="Sport" />
+            <div class="galerie-card-info">
+              <span class="galerie-card-tag">01</span>
+              <h3>Sport</h3>
+              <p>L'instant décisif, l'effort, la victoire.</p>
+            </div>
+            <div class="galerie-card-arrow">→</div>
+          </a>
+        </div>
+
+        <!-- ÉVÉNEMENT -->
+        <div class="galerie-card">
+          <a href="galerie-evenement.html">
+            <img src="images/voiture.jpg" alt="Événement" />
+            <div class="galerie-card-info">
+              <span class="galerie-card-tag">02</span>
+              <h3>Événement</h3>
+              <p>Chaque moment collectif, préservé.</p>
+            </div>
+            <div class="galerie-card-arrow">→</div>
+          </a>
+        </div>
+
+        <!-- ANIMAUX — tall (2 rangées) -->
+        <div class="galerie-card">
+          <a href="galerie-animaux.html">
+            <img src="images/chien.jpg" alt="Animaux" />
+            <div class="galerie-card-info">
+              <span class="galerie-card-tag">03</span>
+              <h3>Animaux</h3>
+              <p>La nature dans toute sa sincérité.</p>
+            </div>
+            <div class="galerie-card-arrow">→</div>
+          </a>
+        </div>
+
+        <!-- ART -->
+        <div class="galerie-card">
+          <a href="galerie-art.html">
+            <img src="images/lisa_lumiere.jpg" alt="Art" />
+            <div class="galerie-card-info">
+              <span class="galerie-card-tag">04</span>
+              <h3>Art</h3>
+              <p>Entre lumière, forme et intention.</p>
+            </div>
+            <div class="galerie-card-arrow">→</div>
+          </a>
+        </div>
+
+        <!-- PORTRAIT — large (2 colonnes) -->
+        <div class="galerie-card">
+          <a href="galerie-portrait.html">
+            <img src="images/gabin.jpg" alt="Portrait" />
+            <div class="galerie-card-info">
+              <span class="galerie-card-tag">05</span>
+              <h3>Portrait</h3>
+              <p>Révéler l'identité au-delà du visage.</p>
+            </div>
+            <div class="galerie-card-arrow">→</div>
+          </a>
+        </div>
+
+        <!-- NATURE -->
+        <div class="galerie-card">
+          <a href="galerie-nature.html">
+            <img src="images/foret.jpg" alt="Nature" />
+            <div class="galerie-card-info">
+              <span class="galerie-card-tag">06</span>
+              <h3>Nature</h3>
+              <p>L'espace, la lumière, le silence.</p>
+            </div>
+            <div class="galerie-card-arrow">→</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta reveal">
+      <div class="cta-container">
+        <span class="section-tag">Réservation</span>
+        <h2>Parlons de votre projet.</h2>
+        <p>Mariage, événement, sport ou collaboration créative.</p>
+        <a href="#" class="primary-btn">Réserver une séance</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div><h3>My Eyes Photographie</h3></div>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">Contact</a>
+        <a href="#">Mentions légales</a>
+      </div>
+    </footer>
+
+    <script>
+      const navbar = document.querySelector(".navbar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      const burger = document.getElementById("burger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      burger.addEventListener("click", () => {
+        mobileMenu.classList.toggle("active");
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+      window.addEventListener("scroll", () => {
+        reveals.forEach((reveal) => {
+          if (reveal.getBoundingClientRect().top < window.innerHeight - 100) {
+            reveal.classList.add("active");
+          }
+        });
+      });
+
+      window.dispatchEvent(new Event("scroll"));
+    </script>
+  </body>
+</html>
