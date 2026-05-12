@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sport — Galerie</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="page_galerie.css" />
+  </head>
+
+  <body>
+    <!-- =========================
+       NAVBAR
+  ========================== -->
+
+    <header class="navbar">
+      <a href="index.html" class="logo"> My Eyes Photographie </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="galerie.html" class="nav-active">Galerie</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="apropos.html">À propos</a>
+        <a href="contact.html" class="cta-button">Contact</a>
+      </nav>
+
+      <div class="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- =========================
+       MOBILE MENU
+  ========================== -->
+
+    <div class="mobile-menu">
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="apropos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <section class="event-hero">
+      <div class="event-hero-content">
+        <span class="section-tag"> HANDBALL • MAI 2026 </span>
+
+        <h1>Handball 7A-ESH / VSP</h1>
+      </div>
+    </section>
+
+    <section class="event-gallery-section">
+      <div class="event-gallery-top">
+        <div>
+          <span class="section-tag"> REPORTAGE </span>
+
+          <h2>Moments forts</h2>
+        </div>
+
+        <a href="#" class="event-gallery-btn"> Accéder à la galerie </a>
+      </div>
+
+      <div class="event-gallery-grid">
+        <!-- PHOTO -->
+
+        <div class="event-photo large">
+          <img src="images/event1.jpg" alt="" />
+        </div>
+
+        <!-- PHOTO -->
+
+        <div class="event-photo">
+          <img src="images/event2.jpg" alt="" />
+        </div>
+
+        <!-- PHOTO -->
+
+        <div class="event-photo">
+          <img src="images/event3.jpg" alt="" />
+        </div>
+
+        <!-- PHOTO -->
+
+        <div class="event-photo tall">
+          <img src="images/event4.jpg" alt="" />
+        </div>
+
+        <!-- PHOTO -->
+
+        <div class="event-photo">
+          <img src="images/event5.jpg" alt="" />
+        </div>
+
+        <!-- PHOTO -->
+
+        <div class="event-photo">
+          <img src="images/event6.jpg" alt="" />
+        </div>
+
+        <!-- PHOTO -->
+
+        <div class="event-photo">
+          <img src="images/event6.jpg" alt="" />
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- =========================
+       FOOTER
+  ========================== -->
+
+    <footer class="footer">
+      <p>© 2026 Studio — Tous droits réservés.</p>
+
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">Behance</a>
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+
+    <!-- =========================
+       SCRIPT
+  ========================== -->
+
+    <script>
+      // NAVBAR SCROLL
+
+      const navbar = document.querySelector(".navbar");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      // MOBILE MENU
+
+      const burger = document.querySelector(".burger");
+      const mobileMenu = document.querySelector(".mobile-menu");
+
+      burger.addEventListener("click", () => {
+        mobileMenu.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
